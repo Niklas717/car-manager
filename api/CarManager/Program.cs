@@ -1,4 +1,5 @@
 using CarManager.Models;
+using CarManager.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<CarManagerContext>(options =>
     options.UseMySQL(builder.Configuration.GetConnectionString("CarManager")!));
+builder.Services.AddScoped<ICarService, CarService>();
 
 var app = builder.Build();
 
