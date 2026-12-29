@@ -30,7 +30,7 @@ public class CarsController(ICarService carService) : ApiControllerBase
     /// Creates a new car.
     /// </summary>
     /// <param name="dto">Data of the new car.</param>
-    /// <returns>201 with the created car, 400 for an unknown model or owner, or 409 if the VIN already exists.</returns>
+    /// <returns>201 with the created car, 400 for invalid data or an unknown model or owner, or 409 if the VIN already exists.</returns>
     [HttpPost]
     public async Task<ActionResult<CarDto>> CreateCar(SaveCarDto dto)
     {
@@ -45,7 +45,7 @@ public class CarsController(ICarService carService) : ApiControllerBase
     /// </summary>
     /// <param name="id">Id of the car.</param>
     /// <param name="dto">New data of the car.</param>
-    /// <returns>204 on success, 400 for an unknown model or owner, 404 if the car does not exist, or 409 if the VIN already exists.</returns>
+    /// <returns>204 on success, 400 for invalid data or an unknown model or owner, 404 if the car does not exist, or 409 if the VIN already exists.</returns>
     [HttpPut("{id:int}")]
     public async Task<ActionResult> UpdateCar(int id, SaveCarDto dto)
     {

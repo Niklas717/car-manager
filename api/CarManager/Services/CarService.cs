@@ -36,6 +36,9 @@ public class CarService(CarManagerContext context) : ICarService
 
     public async Task<ServiceResult<CarDto>> CreateCarAsync(SaveCarDto dto)
     {
+        if (!IsValidRegistrationDate(dto.FirstRegistration))
+            return ServiceResult<CarDto>.Invalid("The first registration date is not valid.");
+
         if (!await ReferencesExistAsync(dto))
             return ServiceResult<CarDto>.Invalid("Unknown model or owner.");
 
@@ -55,6 +58,9 @@ public class CarService(CarManagerContext context) : ICarService
         var car = await context.Fahrzeugs.FindAsync(id);
         if (car is null)
             return ServiceResult.NotFound("Car not found.");
+
+        if (!IsValidRegistrationDate(dto.FirstRegistration))
+            return ServiceResult.Invalid("The first registration date is not valid.");
 
         if (!await ReferencesExistAsync(dto))
             return ServiceResult.Invalid("Unknown model or owner.");
@@ -80,6 +86,12 @@ public class CarService(CarManagerContext context) : ICarService
         context.Fahrzeugs.Remove(car);
         await context.SaveChangesAsync();
         return ServiceResult.Ok();
+    }
+
+    private static bool IsValidRegistrationDate(DateTime? date)
+    {
+        // 1886: year of the first car
+        return date is null || (date.Value.Year >= 1886 && date.Value.Date <= DateTime.Today);
     }
 
     private async Task<bool> ReferencesExistAsync(SaveCarDto dto)
