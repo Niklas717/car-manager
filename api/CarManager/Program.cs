@@ -9,6 +9,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<CarManagerContext>(options =>
     options.UseMySQL(builder.Configuration.GetConnectionString("CarManager")!));
 builder.Services.AddScoped<ICarService, CarService>();
+builder.Services.AddScoped<IFuelEntryService, FuelEntryService>();
 
 var app = builder.Build();
 
